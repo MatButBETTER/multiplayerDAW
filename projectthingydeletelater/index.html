@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-DAW</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Menu Overlay -->
+    <div id="main-menu">
+        <h1>MULTI-DAW</h1>
+        <input type="text" id="roomInput" placeholder="4-digit code" maxlength="4">
+        <button id="joinBtn">JOIN ROOM</button>
+    </div>
+
+    <div id="app" class="hidden">
+        <!-- Top Bar: Playback & Settings -->
+        <header class="top-bar">
+            <div class="controls">
+                <button id="playBtn">PLAY</button>
+                <button id="stopBtn">STOP</button>
+            </div>
+            <div class="info">Room: <span id="displayRoom">----</span></div>
+            <div class="settings">
+                <button>SETTINGS</button>
+    </div>
+
+        <main class="workspace">
+            <!-- Left Sidebar -->
+            <nav class="side-bar">
+                <div class="tool-group">INSTRUMENTS</div>
+                <button>Synth_01</button>
+                <button>Drum_Kit</button>
+                <hr>
+                <div class="tool-group">FX</div>
+                <button>Reverb</button>
+                <button>Delay</button>
+            </nav>
+
+            <!-- Center: Track Sheet -->
+            <section id="track-sheet" class="canvas-container">
+                <canvas id="mainCanvas"></canvas>
+            </section>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.min.js"></script>
+    <script src="js/network.js" type="module"></script>
+    <script src="js/audio.js" type="module"></script>
+    <script src="js/editor.js" type="module"></script>
+</body>
+</html>
